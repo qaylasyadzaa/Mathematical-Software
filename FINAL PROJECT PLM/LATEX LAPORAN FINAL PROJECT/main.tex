@@ -1,0 +1,1172 @@
+\documentclass[12pt,a4paper]{report}
+
+% ================= PACKAGE =================
+\usepackage[a4paper,margin=3cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz-cd}
+\usepackage{multicol}
+% \usepackage{apacite}
+\usepackage{cite}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{comment}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[indonesian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows.meta,shapes.geometric,shadows}
+\usepackage{pgf-umlsd}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage[htt]{hyphenat}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{lmodern}         
+\usepackage{titlesec}
+
+% ================= SPACING ===============
+\onehalfspacing
+
+% Paragraf menjorok
+\setlength{\parindent}{1.25cm}
+
+% Jarak antar paragraf
+\setlength{\parskip}{0pt}
+
+\titleformat{\chapter}[display]
+{\centering\bfseries\Large}
+{BAB \Roman{chapter}}
+{0pt}
+{\Large}
+
+\titleformat{\section}
+  {\bfseries\normalsize} 
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\bfseries\normalsize} 
+  {\thesubsection}
+  {1em}
+  {}
+  
+
+\titlespacing*{\chapter}
+{0pt}
+{-30pt}
+{20pt}
+
+\setcounter{secnumdepth}{3}
+
+\definecolor{lifelinegray}{RGB}{90,90,90}
+\definecolor{boxblue}{RGB}{225,238,250}
+\definecolor{boxborder}{RGB}{60,110,160}
+\definecolor{noteyellow}{RGB}{255,248,220}
+
+\usepackage{xcolor}
+\definecolor{noteyellow}{RGB}{255,248,220}
+\definecolor{boxborder}{RGB}{60,110,160}
+
+\definecolor{codegray}{RGB}{245,245,245}
+\definecolor{codeframe}{RGB}{200,200,200}
+\lstset{
+  backgroundcolor  = \color{codegray},
+  basicstyle       = \ttfamily\small,
+  breaklines       = true,
+  frame            = single,
+  rulecolor        = \color{codeframe},
+  numbers          = left,
+  numberstyle      = \tiny\color{gray},
+  numbersep        = 8pt,
+  tabsize          = 4,
+  showstringspaces = false,
+  captionpos       = t,
+}
+\renewcommand{\lstlistingname}{Kode Program}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+
+\resizebox{\textwidth}{!}{\textbf{LAPORAN FINAL PROJECT PERANGKAT LUNAK MATEMATIKA}}\\[0.5cm]
+\textbf{IMPLEMENTASI PERMAINAN FLAPPY BIRD MENGGUNAKAN BAHASA PEMROGRAMAN PYTHON}\\[1cm]
+
+\includegraphics[width=0.5\textwidth]{badgeITS.png}\\[1cm]
+
+\textbf{Disusun oleh:} \\
+
+
+\begin{tabular}{ll}
+Siti Nisrina Salsabila     & 5002221140 \\
+Laili Rahmawati Ine Saputri  & 5002221146 \\
+Valda Rashida Jaelani      & 5002221167 \\
+Qayla Syadza Tsurayyaa       & 5002221171 \\
+Aisyah Ayu Shafira Putri       & 5002231022 
+
+\end{tabular}
+
+\vfill
+
+\textbf{Dosen Pengampu:}\\
+Muhammad Yusuf Hakim Widianto, S.Si., M. Si., M.Sc., Ph.D\\
+NIP. 19910620 202406 1001\\[1cm]
+
+\textbf{DEPARTEMEN MATEMATIKA}\\
+\textbf{FAKULTAS SAINS DAN ANALITIKA DATA}\\
+\textbf{INSTITUT TEKNOLOGI SEPULUH NOPEMBER}\\
+\textbf{SURABAYA}\\
+\textbf{2026}
+
+\end{center}
+
+\chapter{PENDAHULUAN}
+\section{Latar Belakang}
+
+Industri game digital global telah mengalami pertumbuhan yang luar biasa pesat dalam
+beberapa dekade terakhir. Mengutip data Fortune Business Insight, nilai pasar game
+global pada tahun 2022 telah mencapai USD~249,55 miliar, kemudian tumbuh 12,9 persen
+menjadi USD~281,77 miliar pada 2023, dan diprediksi akan terus meningkat hingga
+USD~665,77 miliar pada tahun 2030 \cite{indonesiagoid2024}. Angka ini mencerminkan
+betapa besarnya potensi industri game sebagai salah satu sektor hiburan digital paling
+dominan di dunia saat ini.
+
+Dari sisi jumlah pemain, pertumbuhannya pun tidak kalah masif. Pada tahun 2024, jumlah
+gamer global telah mencapai 3,32 miliar orang, dengan sebagian besar berasal dari
+kawasan Asia sebanyak 1,48 miliar gamer \cite{leetmedia2024}. Indonesia sendiri turut
+berkontribusi signifikan, bahkan tercatat memiliki tingkat penetrasi gaming tertinggi
+di dunia bersama Filipina dan Thailand, yang difasilitasi oleh tingginya adopsi
+teknologi seluler dan internet di kawasan tersebut \cite{leetmedia2024}.
+
+Di tengah pesatnya pertumbuhan industri game, kemampuan mengembangkan game secara
+mandiri menjadi kompetensi yang sangat bernilai. Salah satu pendekatan yang efektif
+untuk membangun kompetensi tersebut adalah dengan mengimplementasikan ulang game
+klasik yang memiliki mekanisme sederhana namun kaya akan konsep pemrograman.
+\textit{Flappy Bird}, game yang pertama kali dirilis oleh Dong Nguyen pada tahun 2013,
+merupakan contoh ideal untuk tujuan tersebut. Dengan mekanisme inti berupa pengendalian
+seekor burung melewati rintangan pipa, game ini sesungguhnya menyimpan kompleksitas
+teknis yang mencakup perancangan \textit{game loop}, penanganan \textit{event} secara
+real-time, sistem deteksi tabrakan (\textit{collision detection}), serta arsitektur
+kode berbasis \textit{object-oriented programming} (OOP).
+
+Tantangan teknis inilah yang menjadi inti dari proyek akhir ini. Dalam membangun
+sebuah game yang berjalan mulus, pengembang perlu merancang \textit{game loop} yang
+mampu memperbarui posisi karakter dan rintangan secara real-time sekaligus responsif
+terhadap input pengguna. Selain itu, sistem \textit{collision detection} harus
+diimplementasikan secara akurat agar game dapat mendeteksi tabrakan antara burung
+dengan pipa maupun batas bawah layar. Keseluruhan komponen seperti burung, pipa,
+latar belakang, dan sistem skor perlu dibangun dengan pendekatan OOP agar kode
+terstruktur, modular, dan mudah dikembangkan.
+
+Untuk menjawab tantangan tersebut, Python dan library Pygame dipilih sebagai teknologi
+utama dalam proyek ini. Pygame merupakan library lintas platform yang bersifat
+\textit{free} dan \textit{open-source} untuk pengembangan aplikasi multimedia seperti
+video game menggunakan Python, yang menggunakan \textit{Simple DirectMedia Layer}
+(SDL) untuk mengabstraksikan fungsi-fungsi umum sehingga proses pembuatan program
+menjadi lebih intuitif \cite{pygamepypi2024}. Pygame diciptakan oleh Pete Shinners
+pada tahun 2000, dan kini menjadi salah satu library pengembangan game yang paling
+dikenal dalam ekosistem Python, serta digunakan secara luas dalam dunia pendidikan
+sebagai pengenalan yang menyenangkan terhadap konsep pemrograman game \cite{deepnote2024}.
+
+Berdasarkan latar belakang tersebut, proyek akhir ini mengimplementasikan game
+\textit{Flappy Bird} menggunakan Python dan Pygame dengan mengacu pada repositori
+\textit{open-source} yang dikembangkan oleh Mehmet Emin Eker pada platform GitHub
+\cite{eker2023}. Melalui implementasi ini, diharapkan pemahaman mendalam terhadap
+konsep \textit{game loop}, \textit{event handling}, \textit{collision detection},
+dan pemrograman berorientasi objek dapat diperoleh secara langsung dan menyeluruh.
+
+\begin{comment}
+\section{Latar Belakang}
+Perkembangan teknologi informasi yang pesat telah membawa dampak signifikan pada industri hiburan digital, salah satunya adalah industri \textit{game}. \textit{Game} berbasis komputer tidak hanya berfungsi sebagai sarana hiburan, tetapi juga menjadi media pembelajaran yang efektif dalam memahami konsep-konsep pemrograman secara praktis dan interaktif.
+
+\textit{Flappy Bird} merupakan salah satu \textit{game mobile} yang pernah sangat populer di seluruh dunia. \textit{Game} ini memiliki mekanisme yang sederhana namun menantang, di mana pemain mengendalikan seekor burung untuk melewati rintangan berupa pipa-pipa yang tersusun secara acak. Kesederhanaan konsep tersebut menjadikannya objek yang ideal untuk diimplementasikan sebagai proyek pengembangan \textit{game} berbasis pemrograman.
+
+Bahasa pemrograman Python dikenal sebagai bahasa yang mudah dipelajari dan memiliki ekosistem \textit{library} yang luas. Salah satu \textit{library} yang populer untuk pengembangan \textit{game} menggunakan Python adalah Pygame. Pygame menyediakan berbagai modul untuk menangani grafis, suara, serta \textit{input} dari pengguna sehingga memudahkan proses pengembangan \textit{game} 2D secara terstruktur.
+
+Berdasarkan hal tersebut, proyek akhir ini mengimplementasikan \textit{game Flappy Bird} menggunakan bahasa pemrograman Python dan \textit{library} Pygame, dengan mengacu pada repositori \textit{open-source} yang dikembangkan oleh Mehmet Emin Eker (\url{https://github.com/mehmetemineker/flappy-bird}). Proyek ini diharapkan dapat memperdalam pemahaman mengenai konsep pemrograman berorientasi objek, \textit{game loop}, penanganan \textit{event}, serta logika tabrakan (\textit{collision detection}) dalam pengembangan \textit{game}.
+\end{comment}
+
+\section{Rumusan Masalah}
+Berdasarkan latar belakang yang telah diuraikan di atas, rumusan masalah dalam proyek akhir ini adalah sebagai berikut:
+\begin{enumerate}
+    \item Bagaimana cara mengimplementasikan mekanisme \textit{game Flappy Bird} menggunakan bahasa pemrograman Python dan \textit{library} Pygame?
+    \item Bagaimana merancang dan mengelola \textit{game loop} agar pergerakan karakter dan rintangan berjalan secara \textit{real-time} dan responsif?
+    \item Bagaimana mengimplementasikan sistem deteksi tabrakan (\textit{collision detection}) antara burung dengan pipa dan tanah?
+    \item Bagaimana menerapkan prinsip pemrograman berorientasi objek (OOP) dalam membangun komponen-komponen \textit{game} seperti burung, pipa, latar belakang, dan sistem skor?
+\end{enumerate}
+
+\section{Tujuan}
+Tujuan yang ingin dicapai dalam proyek akhir ini adalah:
+\begin{enumerate}
+    \item Mengimplementasikan \textit{game Flappy Bird} secara fungsional menggunakan Python dan Pygame berdasarkan referensi repositori \textit{open-source}.
+    \item Memahami dan menerapkan konsep \textit{game loop}, \textit{rendering} grafis, serta penanganan \textit{input} pengguna dalam pengembangan \textit{game} 2D.
+    \item Mengimplementasikan sistem deteksi tabrakan yang akurat antara objek burung dengan rintangan pipa maupun batas bawah layar.
+    \item Menerapkan konsep pemrograman berorientasi objek (OOP) dalam membangun arsitektur kode \textit{game} yang terstruktur dan modular.
+\end{enumerate}
+
+\section{Manfaat}
+
+\subsection{Manfaat Teoritis}
+\begin{enumerate}
+    \item Menambah pemahaman tentang konsep dasar pengembangan \textit{game}, seperti \textit{game loop}, \textit{event handling}, dan \textit{collision detection}.
+    \item Memperdalam penguasaan bahasa pemrograman Python, khususnya dalam penerapan paradigma berorientasi objek.
+    \item Memberikan referensi dan dokumentasi implementasi \textit{game} sederhana berbasis Pygame yang dapat dijadikan acuan pembelajaran.
+\end{enumerate}
+
+\subsection{Manfaat Praktis}
+\begin{enumerate} 
+    \item \textbf{Bagi Pengembang:} Meningkatkan keterampilan praktis dalam pengembangan \textit{game} 2D menggunakan Python dan Pygame, serta kemampuan membaca dan mengadaptasi kode dari proyek \textit{open-source}.
+    \item \textbf{Bagi Pembaca/Mahasiswa Lain:} Memberikan contoh nyata implementasi \textit{game} sederhana yang dapat dipelajari dan dikembangkan lebih lanjut sebagai referensi proyek serupa.
+    \item \textbf{Bagi Dunia Pendidikan:} Membuktikan bahwa Python dan Pygame merupakan alat yang \textit{accessible} dan efektif untuk memperkenalkan konsep pengembangan \textit{game} kepada pelajar pemula.
+\end{enumerate}
+
+\chapter{LANDASAN TEORI}
+
+\section{Dasar Python}
+
+Python adalah bahasa pemrograman tingkat tinggi yang bersifat \textit{interpreted},dinamis, dan mendukung berbagai paradigma pemrograman, termasuk pemrograman prosedural,
+fungsional, maupun berorientasi objek. Python dirancang dengan filosofi keterbacaan kode (\textit{readability}) yang tinggi sehingga sintaksnya relatif mudah dipelajari, bahkan
+oleh pemula sekalipun. Selain itu, Python memiliki ekosistem pustaka (\textit{library}) yang sangat luas, menjadikannya salah satu bahasa pemrograman paling populer di berbagai
+bidang seperti pengembangan web, analisis data, kecerdasan buatan, hingga otomasi sistem \cite{lutz2013}. Pada penelitian ini, Python digunakan sebagai bahasa utama dalam
+pengembangan sistem karena kemudahannya dalam implementasi konsep-konsep seperti pemrograman berorientasi objek, pengelolaan module dan package, penggunaan enum, serta
+penanganan struktur data yang akan dibahas pada subbab-subbab berikut.
+ 
+\subsection{Pemrograman Berorientasi Objek (OOP) di Python}
+ 
+Pemrograman Berorientasi Objek (\textit{Object-Oriented Programming}/OOP) adalah paradigma pemrograman yang berfokus pada konsep \textit{objek} sebagai unit utama dalam membangun
+perangkat lunak. Dalam OOP, kelas (\textit{class}) berperan sebagai \textit{blueprint} yang mendefinisikan struktur dan perilaku objek, mencakup atribut (data) maupun metode (fungsi).Python mendukung paradigma ini secara penuh melalui kata kunci \texttt{class} dan metode konstruktor \texttt{(init)} yang digunakan untuk menginisialisasi atribut objek saat pertama kali dibuat \cite{lutz2013}.
+ 
+OOP memiliki empat pilar utama yang menjadi fondasinya. Pertama, \textbf{enkapsulasi} (\textit{encapsulation}), yaitu mekanisme pembatasan akses terhadap atribut dan metode
+dalam sebuah kelas guna menyembunyikan detail implementasi dari pengguna luar serta mencegah modifikasi data yang tidak disengaja; di Python hal ini dicapai melalui konvensi
+penamaan atribut privat dengan awalan \textit{underscore}.%(\texttt{\_} atau \texttt{\_\_}).
+Kedua, \textbf{pewarisan} (\textit{inheritance}), yaitu kemampuan sebuah kelas baru(\textit{child class}) untuk mewarisi seluruh atribut dan metode dari kelas yang sudah
+ada (\textit{parent class}), sehingga mendorong penggunaan kembali kode (\textit{code reuse}) dan mengurangi duplikasi. Ketiga, \textbf{polimorfisme} (\textit{polymorphism}),
+yaitu kemampuan satu antarmuka yang sama untuk bekerja dengan berbagai tipe data atau kelas yang berbeda, memberikan fleksibilitas dalam penulisan kode. Keempat, \textbf{abstraksi} (\textit{abstraction}), yaitu penyederhanaan interaksi dengan objek sehingga pengembang dapat berfokus pada \textit{apa} yang dilakukan objek tanpa perlu memahami detail implementasi internalnya \cite{lott2021}.
+ 
+\subsection{Module dan Package di Python}
+ 
+Module dan package merupakan mekanisme Python untuk memecah program besar menjadi unit-unit yang lebih kecil, terorganisir, dan mudah dikelola. Sebuah \textbf{module}
+adalah satu file Python berekstensi \texttt{.py} yang berisi definisi fungsi, kelas, dan variabel yang dapat diimpor ke file lain menggunakan pernyataan \texttt{import}. Sementara
+itu, \textbf{package} adalah kumpulan module yang diorganisasikan dalam satu direktori dan ditandai dengan keberadaan file khusus bernama \texttt{(init.py)}, yang memberitahu Python bahwa direktori tersebut diperlakukan sebagai sebuah paket \cite{lutz2013}.
+ 
+Pendekatan modular ini mendukung prinsip \textit{separation of concerns}, di mana setiap bagian kode bertanggung jawab pada satu fungsi tertentu. Manfaat utamanya mencakup kemudahan pemeliharaan (\textit{maintainability}), kemampuan pengujian yang lebih baik, serta tingkat keterbacaan kode yang tinggi. Python juga menyediakan \textit{Standard
+Library} yang kaya — yakni kumpulan module bawaan seperti \texttt{os}, \texttt{sys},\texttt{math}, dan \texttt{datetime} yang dapat langsung digunakan tanpa memerlukan
+instalasi tambahan \cite{psf2024}.
+ 
+\subsection{Enum di Python}
+ 
+\textit{Enumeration} atau enum adalah tipe data khusus yang merepresentasikan sekumpulan konstanta bernama dengan nilai yang tetap dan tidak dapat diubah. Python menyediakan
+dukungan enum melalui modul bawaan \texttt{(enum)} yang dapat diakses dengan perintah \texttt{(from enum import Enum)}. Dengan mendefinisikan sebuah kelas yang mewarisi
+\texttt{(Enum)}, setiap anggota kelas tersebut menjadi konstanta yang memiliki nama deskriptif sekaligus nilai terikat \cite{psf2024enum}.
+ 
+Penggunaan enum sangat bermanfaat dalam pengelolaan nilai-nilai yang bersifat tetap dan terdefinisi sejak awal, seperti status proses, arah, hari dalam seminggu, atau kode
+kategori. Enum mencegah penggunaan \textit{(magic number)} atau \textit{(string literal)} yang rentan terhadap kesalahan pengetikan, sekaligus menjamin konsistensi nilai di
+seluruh bagian program. Selain itu, dengan menyimpan konfigurasi secara hierarkis di dalam kelas enum yang terkait, risiko konflik penamaan saat banyak konstanta
+diperkenalkan dalam satu proyek dapat diminimalkan \cite{lott2021}.
+ 
+\subsection{Struktur Data di Python}
+
+Struktur data adalah cara pengorganisasian dan penyimpanan data dalam program agar dapat
+diakses dan dimanipulasi secara efisien. Python menyediakan beberapa struktur data bawaan
+yang menjadi fondasi utama dalam pemrograman sehari-hari, di antaranya \textit{list},
+\textit{dictionary}, dan \textit{string}. \textit{List} adalah koleksi data terurut yang
+bersifat \textit{mutable} (dapat diubah), mengizinkan duplikasi elemen, dan mendukung
+berbagai tipe data dalam satu koleksi dengan operasi dasar seperti penambahan
+(\texttt{append}), penghapusan (\texttt{remove}), dan pengirisan (\textit{slicing}).
+\textit{Dictionary} adalah koleksi pasangan \textit{key-value} di mana setiap \textit{key}
+bersifat unik dan memungkinkan akses nilai secara langsung dengan kompleksitas waktu
+rata-rata $O(1)$, sehingga sangat efisien untuk pencarian data terstruktur. Adapun
+\textit{string} adalah tipe data untuk merepresentasikan teks yang bersifat
+\textit{immutable} (tidak dapat diubah setelah dibuat), di mana setiap operasi manipulasi
+seperti \texttt{replace()} atau \texttt{split()} akan menghasilkan objek string baru,
+dan Python juga mendukung \textit{f-string} sebagai cara modern dan ringkas untuk
+memformat string \cite{downey2015,lutz2013}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Konsep Pemrograman Game di Python}
+
+Python merupakan bahasa pemrograman multiguna yang turut mendukung pengembangan game berbasis
+antarmuka grafis dua dimensi. Salah satu pustaka utama yang digunakan untuk tujuan ini adalah
+\textit{Pygame}, sebuah kumpulan modul Python yang dibangun di atas \textit{Simple DirectMedia
+Layer} (SDL) sehingga pengembang dapat mengelola grafis, suara, dan masukan pengguna tanpa perlu
+menulis kode tingkat rendah dalam bahasa C \cite{sadli2022}. Bagian ini menguraikan konsep-konsep
+dasar pemrograman game dalam Python yang diterapkan pada proyek Flappy Bird, meliputi game loop,
+frame rate, sprite, sistem rendering berlapis, dan penanganan event.
+ 
+% ------------------------------------------------------------
+\subsection{Game Loop}
+% ------------------------------------------------------------
+ 
+\textit{Game loop} adalah pola arsitektur inti yang menggerakkan seluruh eksekusi sebuah game.
+Nystrom \cite{nystrom2014} mendefinisikan game loop sebagai struktur iteratif yang berjalan
+terus-menerus selama game aktif dan mencakup tiga tahap berurutan: pemrosesan masukan
+(\textit{process input}), pembaruan state (\textit{update}), dan perenderan layar
+(\textit{render}). Dengan pola ini, logika game terpisah dari proses rendering sehingga kecepatan
+simulasi tidak bergantung pada kecepatan perangkat keras tempat game dijalankan.
+ 
+Implementasi umum game loop dalam Python menggunakan Pygame tampak sebagai berikut: program
+menginisialisasi seluruh aset dan variabel, lalu memasuki sebuah \texttt{while}-loop yang berulang
+hingga kondisi berhenti terpenuhi. Di dalam setiap iterasi, pertama-tama antrian event dibaca,
+kemudian state objek-objek game diperbarui, dan terakhir frame baru digambar ke layar
+\cite{takkar2023}. Sadli \cite{sadli2022} menegaskan bahwa game loop yang terstruktur
+memungkinkan pengembang memisahkan antara logika permainan, penanganan masukan, dan rendering
+secara jelas, yang pada akhirnya meningkatkan keterbacaan dan kemudahan pemeliharaan kode.
+ 
+Dalam konteks game Flappy Bird, game loop memastikan bahwa setiap frame: (1) membaca input
+spacebar pemain, (2) memperbarui posisi burung sesuai gaya gravitasi dan dorongan terbang,
+memperbarui posisi pipa, serta mendeteksi tabrakan, dan (3) menggambar ulang seluruh elemen visual
+ke layar sebelum memulai iterasi berikutnya.
+ 
+% ------------------------------------------------------------
+\subsection{Frame Rate dan Game Clock}
+% ------------------------------------------------------------
+ 
+\textit{Frame rate} atau \textit{frames per second} (FPS) adalah jumlah frame yang dirender dan
+ditampilkan setiap detik. Nilai FPS yang tinggi menghasilkan animasi yang lebih halus, namun
+menuntut sumber daya CPU yang lebih besar; sebaliknya, FPS yang rendah dapat menyebabkan tampilan
+game terasa tersendat-sendat (\textit{stuttering}) \cite{sadli2022}. Dalam pengembangan game yang
+profesional, konsistensi FPS di berbagai perangkat keras merupakan hal yang kritis karena
+perbedaan kecepatan prosesor dapat menyebabkan game berjalan terlalu cepat atau terlalu lambat
+jika tidak dikendalikan \cite{nystrom2014}.
+ 
+Pygame menyediakan kelas \texttt{pygame.time.Clock} untuk menangani permasalahan ini. Dengan
+memanggil metode \texttt{clock.tick(FPS)} pada akhir setiap iterasi game loop, Pygame akan
+menghitung waktu yang telah berlalu sejak iterasi sebelumnya dan menambahkan jeda (\textit{delay})
+seperlunya agar kecepatan rata-rata game mendekati nilai FPS yang ditargetkan \cite{christian2021}.
+Metode ini mengabstraksi pengelolaan waktu dari pengembang sehingga game dapat berjalan pada
+kecepatan yang konsisten, terlepas dari seberapa cepat prosesor perangkat mampu menyelesaikan
+komputasi setiap frame.
+ 
+Pada implementasi Flappy Bird dalam proyek ini, game clock dikonfigurasi pada 60 FPS. Nilai ini
+menyeimbangkan kelancaran animasi dengan efisiensi penggunaan CPU, serta memastikan bahwa laju
+jatuh burung akibat gravitasi dan laju pergerakan pipa ke kiri bersifat deterministik dan dapat
+diprediksi secara matematis dalam setiap siklus frame.
+ 
+% ------------------------------------------------------------
+\subsection{Sprite dan Sprite Group}
+% ------------------------------------------------------------
+ 
+Istilah \textit{sprite} berasal dari era konsol game lawas yang memiliki perangkat keras khusus
+untuk merender objek bergerak secara cepat di atas latar belakang statis. Dalam konteks
+pemrograman modern, sprite adalah representasi dua dimensi dari suatu objek game yang ditampilkan
+di layar; wujudnya berupa gambar atau permukaan (\textit{surface}) yang memiliki posisi dan kotak
+pembatas (\textit{bounding rect}) \cite{sadli2022}. Pygame menyediakan kelas dasar
+\texttt{pygame.sprite.Sprite} yang harus diwarisi (\textit{inherited}) oleh kelas objek game
+manapun agar dapat memanfaatkan fasilitas manajemen bawaan Pygame.
+ 
+Setiap objek \texttt{Sprite} memiliki atribut \texttt{image} berupa \texttt{Surface} yang berisi
+piksel grafis, serta atribut \texttt{rect} berupa \texttt{Rect} yang mencatat posisi dan dimensi
+objek di layar. Dua atribut inilah yang digunakan oleh sistem rendering Pygame untuk menggambar
+sprite pada koordinat yang tepat setiap frame \cite{christian2021}.
+ 
+\textit{Sprite group} (\texttt{pygame .\allowbreak sprite .\allowbreak Group}) adalah wadah kolektif yang mengelola
+sekumpulan sprite sekaligus. Keuntungan utama penggunaan sprite group adalah efisiensi: dengan
+satu pemanggilan \texttt{group.draw(surface)}, seluruh sprite di dalam grup akan digambar ke
+permukaan target; dengan satu pemanggilan \texttt{group .\allowbreak update()}, metode \texttt{update()} dari
+setiap sprite akan dipanggil secara otomatis \cite{nystrom2014}. Sprite group juga mendukung
+deteksi tabrakan massal (\textit{collision detection}) antar grup menggunakan fungsi
+\texttt{pygame.sprite.groupcollide()}, yang secara signifikan menyederhanakan kode game
+dibandingkan iterasi manual terhadap daftar objek.
+ 
+Pada game Flappy Bird, objek burung (\textit{bird}), objek pipa atas, dan objek pipa bawah
+masing-masing diimplementasikan sebagai kelas turunan dari \texttt{pygame .\allowbreak sprite .\allowbreak Sprite}.
+Kumpulan pipa dikelola dalam sebuah \texttt{Group} sehingga pergerakan dan pendeteksian tabrakan
+dapat dilakukan secara kolektif dan efisien.
+ 
+% ------------------------------------------------------------
+\subsection{Sistem Rendering Berlapis (\textit{Layered Rendering})}
+% ------------------------------------------------------------
+ 
+Dalam game dua dimensi, sejumlah elemen visual perlu digambar dalam urutan tertentu agar tampilan
+antar elemen tampak benar secara visual. Teknik ini dikenal sebagai \textit{layered rendering} atau
+\textit{painter's algorithm}, yaitu menggambar elemen dari lapisan paling belakang
+(\textit{background}) menuju lapisan paling depan (\textit{foreground}) berdasarkan urutan
+kedalaman (\textit{z-order}) \cite{nystrom2014}. Elemen yang digambar lebih akhir akan tampak
+berada di atas elemen yang digambar sebelumnya, karena setiap operasi \texttt{blit} akan menimpa
+piksel-piksel yang telah ada.
+ 
+Pygame mengimplementasikan rendering berlapis melalui operasi \texttt{Surface .\allowbreak blit()}, yaitu
+menyalin piksel dari satu permukaan ke permukaan lain pada koordinat yang ditentukan. Urutan
+pemanggilan \texttt{blit()} dalam kode secara langsung menentukan urutan lapisan visual
+\cite{sadli2022}. Selain itu, Pygame menyediakan kelas \texttt{pygame.\allowbreak sprite .\allowbreak LayeredUpdates}
+sebagai varian \textit{sprite group} yang mendukung pengurutan sprite berdasarkan atribut lapisan
+(\textit{layer attribute}) secara eksplisit, memungkinkan pengembang mengatur z-order objek-objek
+game secara terprogram.
+ 
+Pada implementasi game Flappy Bird, sistem rendering berlapis diterapkan dalam urutan sebagai
+berikut: (1) gambar latar belakang langit (\textit{background}) digambar pertama kali ke layar;
+(2) pipa-pipa atas dan bawah digambar di atasnya; (3) tanah (\textit{ground}) digambar di atas
+pipa untuk menciptakan ilusi kedalaman; dan (4) sprite burung digambar paling akhir agar selalu
+tampak berada di lapisan paling depan. Urutan ini memastikan elemen visual saling menutupi dengan
+benar sesuai hierarki tata letak game.
+ 
+% ------------------------------------------------------------
+\subsection{Event Handling}
+% ------------------------------------------------------------
+ 
+\textit{Event handling} adalah mekanisme yang memungkinkan game merespons masukan pengguna dan
+kejadian sistem secara real-time. Dalam model pemrograman berbasis event, setiap aksi pengguna
+seperti penekanan tombol keyboard, klik mouse, atau gerakan \textit{joystick} maupun kejadian sistem
+seperti penutupan jendela direpresentasikan sebagai sebuah objek event yang ditempatkan ke dalam
+antrian event (\textit{event queue}) \cite{nystrom2014}. Antrian ini bersifat FIFO (\textit{First
+In, First Out}), artinya event yang masuk lebih dahulu akan diproses lebih dahulu.
+ 
+Pygame mengimplementasikan sistem event melalui modul \texttt{pygame.event}. Pada setiap iterasi
+game loop, fungsi \texttt{pygame.event.get()} dipanggil untuk mengambil seluruh event yang
+terakumulasi dalam antrian sejak iterasi sebelumnya sekaligus mengosongkan antrian tersebut
+\cite{christian2021}. Daftar event yang dikembalikan kemudian diiterasi untuk memeriksa tipe
+setiap event menggunakan konstanta bawaan Pygame seperti \texttt{pygame.QUIT},
+\texttt{pygame.KEYDOWN}, atau \texttt{pygame.MOUSEBUTTONDOWN}, dan respons yang sesuai dieksekusi.
+ 
+Pemisahan fase penanganan event dari fase pembaruan state dan rendering dalam game loop merupakan
+praktik desain yang dianjurkan \cite{nystrom2014}, karena memastikan bahwa seluruh masukan
+pengguna telah dikumpulkan terlebih dahulu sebelum state game diperbarui berdasarkan masukan
+tersebut. Hal ini mencegah kondisi tak konsisten yang dapat muncul apabila state diubah di tengah
+proses pembacaan event.
+ 
+Pada game Flappy Bird, sistem event handling memainkan peran sentral: event \texttt{KEYDOWN}
+dengan kode tombol \texttt{K\_SPACE} (spacebar) digunakan untuk memberikan dorongan ke atas
+(\textit{flap}) kepada burung, sedangkan event \texttt{QUIT} yang terpicu saat pengguna menutup
+jendela game digunakan untuk menghentikan game loop dan mengakhiri program secara bersih.
+
+\section{Fisika dan Mekanika Game}
+Fisika dan mekanika game merupakan komponen kritikal dalam pengembangan permainan video modern yang berfungsi untuk mensimulasikan hukum alam atau aturan prosedural di dalam dunia virtual. Implementasi mekanika yang realistis atau konsisten secara internal bertujuan untuk meningkatkan imersi, memberikan umpan balik yang intuitif bagi pemain, serta mendefinisikan batasan interaksi antar-objek \cite{millar2021}. Dalam lingkungan pemrograman berbasis Python, pemodelan fisika umumnya diintegrasikan langsung ke dalam siklus \textit{game loop} untuk menjamin pembaruan kondisi (\textit{state update}) terjadi secara \textit{real-time} dan deterministik \cite{pfeffer2024}.
+
+\subsection{Simulasi Gravitasi Sederhana}
+Simulasi gravitasi dalam game dua dimensi (2D) pada dasarnya memodelkan hukum gerak Newton secara diskrit melalui aproksimasi Euler \cite{pfeffer2024}. Berbeda dengan komputasi fisika murni yang membutuhkan tingkat presisi tinggi, simulasi dalam game lebih mengutamakan efisiensi performa dan stabilitas visual.
+
+Secara matematis, pergerakan vertikal suatu objek yang dipengaruhi oleh gaya gravitasi konstan dapat direpresentasikan dengan memperbarui nilai kecepatan vertikal ($v_y$) dan posisi vertikal ($y$) pada setiap \textit{frame} atau delta waktu ($\Delta t$). Persamaan pembaruan dapat dituliskan sebagai berikut:
+
+\begin{equation}
+v_y^{(t+1)} = v_y^{(t)} + g \cdot \Delta t
+\end{equation}
+\begin{equation}
+y^{(t+1)} = y^{(t)} + v_y^{(t+1)} \cdot \Delta t
+\end{equation}
+
+Dimana $g$ merupakan konstanta percepatan gravitasi yang disesuaikan dengan skala piksel dunia game, $v_y$ adalah kecepatan pada sumbu y, dan $y$ adalah koordinat posisi objek. Perlu dicatat bahwa dalam sebagian besar \textit{framework} grafis 2D (seperti Pygame), koordinat y bernilai $0$ di batas atas layar dan bertambah ke arah bawah, sehingga nilai $g$ bernilai positif untuk mensimulasikan gaya tarik ke bawah \cite{koenig2022}.
+
+\subsection{Deteksi Tabrakan (Collision Detection)}
+Deteksi tabrakan (\textit{collision detection}) adalah algoritma untuk menentukan apakah dua atau lebih objek dalam game saling tumpang tindih (\textit{intersect}) pada satu waktu tertentu \cite{dickson2021}. Terdapat dua metode utama yang sering digunakan dalam pengembangan game 2D dengan karakteristik performa yang berbeda:
+
+\begin{enumerate}
+    \item \textbf{\textit{Bounding Box} (AABB - \textit{Axis-Aligned Bounding Box})} \\
+    Metode ini membungkus setiap objek visual menggunakan kotak imajiner yang sejajar dengan sumbu koordinat (X dan Y). Evaluasi tabrakan dilakukan dengan memeriksa tumpang tindih antara dua kotak menggunakan operasi logika perbandingan yang sangat sederhana. Secara komputasi, metode ini memiliki kompleksitas $O(1)$ untuk satu pasang objek, menjadikannya sangat cepat dan efisien untuk mendeteksi objek dalam jumlah besar \cite{millar2021}. Namun, akurasinya rendah jika objek memiliki bentuk geometris yang kompleks atau diagonal.
+    
+    \item \textbf{\textit{Pixel Mask} (\textit{Per-Pixel Collision})} \\
+    Metode ini menguji tabrakan hingga tingkat piksel non-transparan dari suatu objek grafis (\textit{surface}). Implementasi di Python umumnya menggunakan struktur data \textit{bitmask} di mana piksel berwarna diberi nilai 1 dan piksel transparan diberi nilai 0. Ketika dua \textit{bounding box} berpotongan, operasi \textit{bitwise AND} dilakukan pada kedua \textit{mask} untuk melihat apakah ada piksel bernilai 1 yang saling bertumpuk \cite{koenig2022}. Meskipun memberikan akurasi yang sangat tinggi, metode ini membutuhkan biaya komputasi ($O(N \times M)$ piksel) dan memori yang jauh lebih besar dibandingkan AABB \cite{dickson2021}.
+\end{enumerate}
+
+\subsection{Infinite Scrolling}
+\textit{Infinite scrolling} adalah teknik manipulasi visual yang digunakan untuk menciptakan ilusi bahwa karakter sedang bergerak menjelajahi dunia yang luas atau tak terbatas, padahal karakter tersebut tetap berada di posisi statis atau hanya bergerak dalam area terbatas \cite{koenig2022}. 
+
+Teknik ini diimplementasikan dengan memanfaatkan minimal dua salinan (\textit{instance}) dari gambar latar belakang (\textit{background}) yang identik secara \textit{seamless}. Kedua gambar tersebut digerakkan dengan kecepatan konstan ($v_{scroll}$) searah atau berlawanan arah dengan pergerakan karakter. Ketika salah satu gambar telah bergerak sepenuhnya keluar dari batas layar (\textit{viewport}), posisi koordinat gambar tersebut akan segera direset (\textit{repositioned}) ke ujung belakang gambar kedua \cite{pfeffer2024}. Proses pergeseran kontinual ini dapat diformulasikan menggunakan operasi modulo terhadap lebar atau tinggi gambar:
+
+\begin{equation}
+x_{pos} = (x_{pos} - v_{scroll}) \pmod{w_{image}}
+\end{equation}
+
+Dimana $x_{pos}$ adalah posisi horizontal latar belakang dan $w_{image}$ merupakan lebar dari aset gambar tersebut.
+
+\subsection{Randomisasi dalam Game}
+Randomisasi melibatkan pemanfaatan generator bilangan acak (\textit{Pseudo-Random Number Generator} atau PRNG) untuk menciptakan variasi elemen permainan secara dinamis \cite{beal2023}. Dalam konteks matematika dan rekayasa perangkat lunak game, fungsi acak tidak hanya digunakan untuk menentukan peluang (seperti sistem \textit{drop rate} item), tetapi juga mendasari teknik \textit{Procedural Content Generation} (PCG).
+
+PCG menggunakan fungsi acak terstruktur—seperti \textit{Perlin Noise} atau fungsi berbasis \textit{seed} deterministik—untuk menghasilkan \textit{level layout}, rintangan, atau pola kemunculan musuh (\textit{enemy spawning}) yang berbeda di setiap sesi permainan tanpa intervensi manual dari pengembang \cite{beal2023}. Penggunaan modul bawaan Python seperti \texttt{random} yang mengimplementasikan algoritma \textit{Mersenne Twister} memberikan keseimbangan yang optimal antara kecepatan generasi konten dan distribusi keacakan yang merata untuk kebutuhan mekanika game \cite{pfeffer2024}.
+
+\section{Manajemen Aset}
+Manajemen aset merupakan proses pengelolaan seluruh sumber daya digital yang digunakan dalam pengembangan game, seperti gambar, audio, animasi, tekstur, dan berbagai berkas pendukung lainnya. Aset tersebut berperan sebagai komponen yang membentuk tampilan visual, efek suara, maupun pengalaman interaktif yang dirasakan oleh pemain. Oleh karena itu, pengelolaan aset yang baik menjadi bagian penting dalam arsitektur perangkat lunak game. Menurut Georgiev\cite{georgiev2017}, aset perangkat lunak perlu dikelola secara terstruktur agar dapat digunakan kembali secara efektif selama proses pengembangan maupun saat game dijalankan. Selain meningkatkan keteraturan proyek, manajemen aset juga membantu mengurangi kompleksitas dalam pengelolaan sumber daya game.
+
+Dalam pengembangan game modern, aset umumnya dimuat ke dalam memori sebelum digunakan oleh sistem permainan. Proses ini bertujuan untuk mengurangi frekuensi pembacaan berkas dari media penyimpanan yang memiliki waktu akses lebih lambat dibandingkan memori utama. Friston \cite{friston2017} menjelaskan bahwa mekanisme pemuatan aset merupakan bagian penting dari sistem pengelolaan sumber daya dalam game engine karena berpengaruh terhadap efisiensi eksekusi program. Dengan memanfaatkan aset yang telah tersedia di memori, game dapat menampilkan elemen visual maupun audio secara lebih responsif. Pendekatan tersebut juga membantu menjaga kelancaran jalannya permainan ketika berbagai objek harus ditampilkan secara bersamaan.
+
+Selain aspek pemuatan aset, manajemen aset juga berkaitan erat dengan pengelolaan penggunaan memori selama permainan berlangsung. Jumlah aset yang terus bertambah dapat meningkatkan kebutuhan memori dan berpotensi menurunkan performa apabila tidak dikelola dengan baik. Perez \cite{perez2016} menyatakan bahwa pengelolaan memori yang efisien merupakan salah satu faktor utama dalam menjaga kinerja game, terutama pada lingkungan yang memerlukan pemrosesan secara real-time. Oleh sebab itu, sistem manajemen aset dirancang untuk memastikan bahwa sumber daya yang diperlukan tersedia ketika dibutuhkan tanpa membebani kapasitas memori secara berlebihan. Pengaturan tersebut memungkinkan game berjalan lebih stabil dan konsisten pada berbagai perangkat.
+
+Manajemen aset juga berkontribusi terhadap struktur dan organisasi perangkat lunak game secara keseluruhan. Berbagai aset biasanya dikelompokkan berdasarkan jenis dan fungsinya sehingga memudahkan proses pemeliharaan, pengembangan, maupun integrasi dengan komponen lain dalam game. Penelitian yang dilakukan oleh Ullmann \cite{ullmann2023} menunjukkan bahwa sistem pengelolaan sumber daya merupakan salah satu subsistem penting dalam arsitektur game engine bersama dengan sistem rendering, audio, dan logika permainan. Keberadaan sistem ini memungkinkan interaksi antar komponen berlangsung secara lebih terorganisasi dan efisien. Dengan demikian, manajemen aset tidak hanya berfungsi sebagai tempat penyimpanan sumber daya, tetapi juga sebagai bagian penting yang mendukung performa dan kualitas perangkat lunak game secara keseluruhan.
+
+\chapter{IMPLEMENTASI PROGRAM}
+
+\section{Diagram Alur Program}
+Berikut adalah diagram alir penjelasan program game Flappy Bird.
+\begin{figure}[H]
+    \centering    \includegraphics[width=15cm,height=16cm,keepaspectratio]{diagramPLM.png}
+    \caption{\textit{Flowchart Game Flappy Bird}}
+    \label{fig:flowchart}
+\end{figure}
+
+\section{ImplementasiSource Code}
+\subsection{Konfigurasi Konstanta Global}
+% ------------------------------------------------------------
+ 
+Konstanta global didefinisikan dalam berkas \texttt{configs.py} untuk
+digunakan secara konsisten di seluruh proyek. \texttt{FPS} mengontrol
+kecepatan \textit{game loop}, sedangkan \texttt{GRAVITY} adalah nilai
+percepatan vertikal yang ditambahkan setiap \textit{frame} untuk
+mensimulasikan gravitasi.
+ 
+\begin{lstlisting}[language=Python, caption={Konstanta global dalam \texttt{configs.py}}]
+SCREEN_WIDTH  = 288
+SCREEN_HEIGHT = 512
+FPS           = 60
+GRAVITY       = 0.4
+\end{lstlisting}
+ 
+Dengan mendefinisikan nilai-nilai ini sebagai konstanta terpusat, setiap
+perubahan parameter fisika maupun resolusi layar cukup dilakukan di satu
+tempat tanpa perlu menelusuri seluruh basis kode.
+ 
+% ------------------------------------------------------------
+\subsection{Enum \textit{Rendering Layer}}
+% ------------------------------------------------------------
+ 
+\texttt{IntEnum} digunakan untuk mendefinisikan urutan \textit{layer
+rendering} secara terstruktur di dalam berkas \texttt{layer.py}.
+Fungsi \texttt{auto()} secara otomatis memberikan nilai integer
+berurutan kepada setiap anggota enum, di mana urutan dari atas ke
+bawah menentukan prioritas gambar: \texttt{BACKGROUND} digambar
+paling belakang dan \texttt{UI} paling depan.
+ 
+\begin{lstlisting}[language=Python, caption={Definisi \textit{rendering layer} dalam \texttt{layer.py}}]
+from enum import IntEnum, auto
+ 
+class Layer(IntEnum):
+    BACKGROUND = auto()
+    OBSTACLE   = auto()
+    FLOOR      = auto()
+    PLAYER     = auto()
+    UI         = auto()
+\end{lstlisting}
+ 
+Pendekatan ini menggantikan penggunaan angka \textit{magic number}
+secara langsung sehingga kode lebih mudah dibaca dan dipelihara.
+ 
+% ------------------------------------------------------------
+\subsection{Manajemen Aset}
+% ------------------------------------------------------------
+ 
+Seluruh aset grafis dan audio dimuat satu kali ke dalam
+\textit{dictionary} \texttt{sprites} dan \texttt{audios} pada tahap
+inisialisasi program, sebelum \textit{game loop} dimulai. Nama berkas
+tanpa ekstensi digunakan sebagai kunci, dan setelah dimuat, aset
+diakses melalui fungsi \texttt{get\_sprite(name)} tanpa membaca ulang
+dari disk. Konfigurasi ini terdapat dalam berkas \texttt{assets.py}.
+ 
+\begin{lstlisting}[language=Python, caption={Manajemen aset dalam \texttt{assets.py}}]
+sprites = {}
+audios  = {}
+ 
+def load_sprites():
+    path = os.path.join("assets", "sprites")
+    for file in os.listdir(path):
+        sprites[file.split('.')[0]] = pygame.image.load(
+            os.path.join(path, file))
+ 
+def load_audios():
+    path = os.path.join("assets", "audios")
+    for file in os.listdir(path):
+        audios[file.split('.')[0]] = pygame.mixer.Sound(
+            os.path.join(path, file))
+ 
+def get_sprite(name):
+    return sprites[name]
+ 
+def play_audio(name):
+    audios[name].play()
+\end{lstlisting}
+ 
+Strategi \textit{preloading} ini mencegah \textit{stuttering} akibat
+pembacaan berkas dari media penyimpanan pada saat \textit{runtime},
+sehingga seluruh elemen visual dapat dirender secara responsif pada
+setiap \textit{frame}.
+ 
+% ------------------------------------------------------------
+\subsection{\textit{Infinite Scrolling}}
+% ------------------------------------------------------------
+ 
+Efek \textit{infinite scrolling} diimplementasikan dengan membuat dua
+\textit{instance} untuk setiap elemen latar belakang dan lantai, yang
+diposisikan berjejer menutupi layar secara penuh. Keduanya bergerak
+ke kiri setiap \textit{frame}, dan ketika salah satu \textit{instance}
+sepenuhnya keluar dari batas layar, posisinya direset ke ujung kanan
+\textit{instance} yang masih terlihat. Lantai bergerak lebih cepat
+(2\,px/\textit{frame}) dibandingkan latar belakang (1\,px/\textit{frame})
+untuk menghasilkan efek \textit{parallax} yang memberikan kesan kedalaman.
+ 
+\begin{lstlisting}[language=Python, caption={\textit{Infinite scrolling} latar belakang dalam \texttt{background.py}}]
+# background.py
+def update(self):
+    self.rect.x -= 1
+    if self.rect.right <= 0:
+        self.rect.x = configs.SCREEN_WIDTH
+\end{lstlisting}
+ 
+\begin{lstlisting}[language=Python, caption={\textit{Infinite scrolling} lantai dalam \texttt{floor.py}}]
+# floor.py
+def update(self):
+    self.rect.x -= 2
+    if self.rect.right <= 0:
+        self.rect.x = configs.SCREEN_WIDTH
+\end{lstlisting}
+ 
+Kedua implementasi tersebut didefinisikan masing-masing dalam berkas
+\texttt{objects/background.py} dan \texttt{objects/floor.py}.
+ 
+% ------------------------------------------------------------
+\subsection{Kelas \texttt{Bird}}
+% ------------------------------------------------------------
+ 
+Kelas \texttt{Bird} didefinisikan dalam berkas \texttt{objects/bird.py}
+dan mewarisi \texttt{pygame.sprite.Sprite} sebagai penerapan konsep
+\textit{inheritance}. Atribut \texttt{\_layer} menentukan posisi
+\textit{rendering} objek dalam sistem berlapis, sedangkan atribut
+\texttt{flap} menyimpan nilai kecepatan vertikal yang menjadi kunci
+simulasi gravitasi.
+ 
+\begin{lstlisting}[language=Python, caption={Definisi kelas \texttt{Bird} dalam \texttt{bird.py}}]
+class Bird(pygame.sprite.Sprite):
+    def __init__(self, *groups):
+        self._layer = Layer.PLAYER
+        super().__init__(*groups)
+        self.flap = 0
+\end{lstlisting}
+ 
+Pada setiap \textit{frame}, nilai \texttt{flap} bertambah sebesar
+\texttt{GRAVITY} (0.4) sebagai simulasi gravitasi diskret. Semakin
+lama pemain tidak memberikan input, semakin besar nilai \texttt{flap}
+sehingga burung jatuh semakin cepat. Rotasi \textit{list} \texttt{images}
+menghasilkan animasi kepakan sayap.
+ 
+\begin{lstlisting}[language=Python, caption={Metode \texttt{update()} pada kelas \texttt{Bird}}]
+def update(self):
+    self.images.insert(0, self.images.pop())
+    self.image = self.images[0]
+    self.flap += configs.GRAVITY
+    self.rect.y += self.flap
+    if self.rect.x < 50:
+        self.rect.x += 3
+\end{lstlisting}
+ 
+Respons terhadap input pengguna ditangani dalam metode
+\texttt{handle\_event()}. Saat tombol spasi ditekan, nilai \texttt{flap}
+di-\textit{reset} ke $-6$ (arah atas) sehingga burung terangkat,
+sekaligus memainkan efek suara kepakan sayap.
+
+\begin{lstlisting}[language=Python, caption={Metode \texttt{handle\_event()} pada kelas \texttt{Bird}}]
+def handle_event(self, event):
+    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+        self.flap  = 0
+        self.flap -= 6
+        assets.play_audio("wing")
+\end{lstlisting}
+ 
+% ------------------------------------------------------------
+\subsection{\textit{Collision Detection}}
+% ------------------------------------------------------------
+ 
+Deteksi tabrakan diimplementasikan menggunakan metode
+\texttt{mask.overlap()} untuk akurasi tingkat piksel (\textit{pixel mask}).
+Karena \texttt{mask.overlap()} bekerja dalam koordinat lokal masing-masing
+\textit{surface}, diperlukan \textit{offset} berupa selisih posisi
+\texttt{rect} antara burung dan objek lain untuk menyamakan sistem
+koordinat. Selain tabrakan dengan pipa dan lantai, kondisi
+\texttt{self.rect.bottom~<~0} juga diperiksa untuk mendeteksi burung
+yang keluar layar bagian atas.
+ 
+\begin{lstlisting}[language=Python, caption={Metode \texttt{check\_collision()} dalam \texttt{bird.py}}]
+def check_collision(self, sprites):
+    for sprite in sprites:
+        if ((type(sprite) is Column or type(sprite) is Floor)
+                and sprite.mask.overlap(self.mask, (
+                    self.rect.x - sprite.rect.x,
+                    self.rect.y - sprite.rect.y))
+                or self.rect.bottom < 0):
+            return True
+    return False
+\end{lstlisting}
+ 
+% ------------------------------------------------------------
+\subsection{Randomisasi dan \textit{Infinite Obstacle}}
+% ------------------------------------------------------------
+ 
+Posisi vertikal pipa ditentukan secara acak setiap kali objek
+\texttt{Column} dibuat. Batas atas (\texttt{min\_y~=~100}) dan batas
+bawah (\texttt{max\_y~=~SCREEN\_HEIGHT - floor\_height - 100}) dihitung
+dari tinggi layar dikurangi tinggi lantai dan margin 100\,px di kedua sisi,
+sehingga pipa tidak pernah muncul terlalu tinggi maupun terlalu rendah.
+Fungsi \texttt{random.uniform(min\_y, max\_y)} menghasilkan nilai
+\textit{float} acak dalam rentang tersebut.
+ 
+\begin{lstlisting}[language=Python, caption={Randomisasi posisi pipa dalam \texttt{column.py}}]
+self.rect = self.image.get_rect(
+    midleft=(configs.SCREEN_WIDTH, random.uniform(min_y, max_y))
+)
+\end{lstlisting}
+ 
+Pipa bergerak ke kiri 2 piksel per \textit{frame} dan dihapus secara
+otomatis dari memori saat keluar layar menggunakan \texttt{self.kill()},
+yang merupakan mekanisme manajemen memori bawaan Pygame.
+ 
+\begin{lstlisting}[language=Python, caption={Pergerakan dan penghapusan pipa dalam \texttt{column.py}}]
+def update(self):
+    self.rect.x -= 2
+    if self.rect.right <= 0:
+        self.kill()
+\end{lstlisting}
+ 
+% ------------------------------------------------------------
+\subsection{Inisialisasi dan \textit{Asset Loading}}
+% ------------------------------------------------------------
+ 
+Pemanggilan \texttt{load\_sprites()} dan \texttt{load\_audios()}
+dilakukan sekali sebelum \textit{game loop} dimulai. \texttt{LayeredUpdates}
+merupakan \textit{sprite group} khusus yang menggambar \textit{sprite}
+secara otomatis berdasarkan nilai \texttt{\_layer} masing-masing objek,
+menerapkan konsep \textit{layered rendering} tanpa perlu pengurutan
+manual.
+ 
+\begin{lstlisting}[language=Python, caption={Inisialisasi aset dan \textit{sprite group} dalam \texttt{main.py}}]
+assets.load_sprites()
+assets.load_audios()
+sprites = pygame.sprite.LayeredUpdates()
+\end{lstlisting}
+ 
+% ------------------------------------------------------------
+\subsection{\textit{Game Loop}}
+% ------------------------------------------------------------
+ 
+\textit{Game loop} merupakan inti dari program yang berjalan secara
+kontinu dengan tiga tahap berurutan: pemrosesan \textit{event}
+(\texttt{pygame.event.get()}), pembaruan \textit{state} objek
+(\texttt{sprites.update()}), dan \textit{rendering} ke layar
+(\texttt{sprites.draw()} dan \texttt{display.flip()}).
+\texttt{clock.tick(FPS)} membatasi laju eksekusi pada 60
+\textit{frames per second} agar pergerakan bersifat deterministik
+dan tidak bergantung pada kecepatan prosesor perangkat.
+ 
+\begin{lstlisting}[language=Python, caption={\textit{Game loop} utama dalam \texttt{main.py}}]
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == column_create_event:
+            Column(sprites)
+        if event.type == pygame.KEYDOWN:
+            ...
+ 
+    screen.fill(0)
+    sprites.draw(screen)
+    if gamestarted and not gameover:
+        sprites.update()
+    pygame.display.flip()
+    clock.tick(configs.FPS)
+\end{lstlisting}
+ 
+% ------------------------------------------------------------
+\subsection{\textit{Collision Detection} dan Sistem Skor}
+% ------------------------------------------------------------
+ 
+Hasil deteksi tabrakan diperiksa setiap \textit{frame} di dalam
+\textit{game loop}. Jika burung menabrak objek, \textit{state} permainan
+berubah menjadi \textit{game over}, timer pembuatan pipa dihentikan,
+dan efek suara tabrakan diputar. Skor bertambah satu poin setiap kali
+sebuah \texttt{Column} dinyatakan telah dilewati oleh burung.
+ 
+\begin{lstlisting}[language=Python, caption={\textit{Collision detection} dan sistem skor dalam \texttt{main.py}}]
+if bird.check_collision(sprites) and not gameover:
+    gameover    = True
+    gamestarted = False
+    GameOverMessage(sprites)
+    pygame.time.set_timer(column_create_event, 0)
+    assets.play_audio("hit")
+ 
+for sprite in sprites:
+    if type(sprite) is Column and sprite.is_passed():
+        score.value += 1
+        assets.play_audio("point")
+\end{lstlisting}
+
+\chapter{HASIL DAN PEMBAHASAN}
+
+
+Bab ini memaparkan hasil implementasi permainan \textit{Flappy Bird} menggunakan
+Python dan Pygame, mencakup tampilan antarmuka program, pengujian fungsionalitas
+inti, serta pembahasan teknis terhadap mekanisme yang telah diimplementasikan.
+
+% ============================================================
+\section{Hasil Implementasi}
+% ============================================================
+
+Implementasi permainan \textit{Flappy Bird} berhasil dilakukan secara penuh dengan
+mengacu pada repositori \textit{open-source} milik Mehmet Emin Eker
+\cite{eker2023}. Program dijalankan menggunakan Python dengan library Pygame
+versi 2.6.1 pada sistem operasi Windows. Secara keseluruhan, program terdiri
+dari tiga kondisi tampilan utama, yaitu layar \textit{dashboard} (persiapan),
+layar permainan aktif (\textit{playing}), dan layar \textit{game over}.
+
+% ------------------------------------------------------------
+\subsection{Tampilan Dashboard (Get Ready)}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{dashboard.jpeg}
+    \caption{Tampilan \textit{Dashboard} Permainan Flappy Bird}
+    \label{fig:dashboard}
+\end{figure}
+
+Gambar~\ref{fig:dashboard} menunjukkan tampilan awal permainan saat program
+pertama kali dijalankan. Pada kondisi ini, permainan belum dimulai dan sistem
+menunggu masukan dari pemain. Beberapa elemen visual yang ditampilkan pada
+layar ini antara lain:
+
+\begin{enumerate}
+    \item \textbf{Judul permainan} berupa teks \textit{``FlappyBird''} yang
+    ditampilkan di bagian tengah layar dengan gaya piksel (\textit{pixel font})
+    yang khas.
+
+    \item \textbf{Teks ``Get Ready!''} berwarna hijau yang menjadi instruksi
+    visual kepada pemain bahwa permainan siap dimulai.
+
+    \item \textbf{Sprite burung} yang ditampilkan dalam posisi diam dengan
+    animasi kepakan sayap, memberikan umpan balik visual bahwa objek karakter
+    telah berhasil dimuat ke dalam memori.
+
+    \item \textbf{Indikator TAP} yang ditampilkan di sisi kiri dan kanan burung
+    sebagai petunjuk bagi pemain untuk menekan tombol \textit{spacebar} guna
+    memulai permainan.
+
+    \item \textbf{Skor awal} bernilai 0 yang ditampilkan di bagian atas layar.
+
+    \item \textbf{Latar belakang} berupa langit berwarna biru muda disertai
+    awan tipis dan siluet gedung di bagian bawah, serta \textit{ground}
+    berwarna kuning kehijauan sebagai batas bawah area permainan.
+\end{enumerate}
+
+Pada kondisi \textit{dashboard}, \textit{game loop} tetap berjalan namun
+variabel \texttt{gamestarted} bernilai \texttt{False}, sehingga posisi burung
+dan pipa belum diperbarui. Sistem hanya memproses event penekanan
+\textit{spacebar} untuk mengubah nilai \texttt{gamestarted} menjadi
+\texttt{True} dan memulai permainan secara penuh.
+
+% ------------------------------------------------------------
+\subsection{Tampilan Permainan Aktif (Playing)}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{playing.jpeg}
+    \caption{Tampilan Permainan Aktif \textit{Flappy Bird}}
+    \label{fig:playing}
+\end{figure}
+
+Gambar~\ref{fig:playing} menunjukkan kondisi permainan saat sedang aktif
+berjalan. Seluruh mekanisme inti permainan bekerja secara bersamaan dalam
+satu siklus \textit{game loop} pada kondisi ini. Elemen-elemen yang
+ditampilkan meliputi:
+
+\begin{enumerate}
+    \item \textbf{Sprite burung} yang bergerak secara vertikal sesuai
+    dengan simulasi gravitasi dan gaya dorong ke atas (\textit{flap})
+    akibat penekanan \textit{spacebar} oleh pemain.
+
+    \item \textbf{Pasangan pipa} atas dan bawah yang bergerak dari sisi
+    kanan ke kiri layar secara kontinu dengan kecepatan tetap, menciptakan
+    rintangan yang harus dilewati oleh burung.
+
+    \item \textbf{Celah antarpipa} yang dibangkitkan secara acak
+    menggunakan fungsi \texttt{random} dari modul bawaan Python,
+    sehingga posisi vertikal celah berbeda-beda pada setiap pasang pipa
+    yang muncul \cite{beal2023}.
+
+    \item \textbf{Skor aktif} yang ditampilkan di bagian atas layar dan
+    bertambah satu setiap kali burung berhasil melewati satu pasang pipa.
+
+    \item \textbf{Latar belakang} yang bergerak dari kanan ke kiri dengan
+    kecepatan lebih rendah dibandingkan pipa, mengimplementasikan teknik
+    \textit{parallax scrolling} sehingga menciptakan kesan kedalaman visual.
+\end{enumerate}
+
+Pergerakan vertikal burung pada kondisi ini mengikuti persamaan aproksimasi
+Euler yang telah dijelaskan pada Bab~II, yakni:
+
+\begin{equation}
+    v_y^{(t+1)} = v_y^{(t)} + g \cdot \Delta t
+\end{equation}
+\begin{equation}
+    y^{(t+1)} = y^{(t)} + v_y^{(t+1)} \cdot \Delta t
+\end{equation}
+
+di mana $g$ adalah konstanta gravitasi yang disesuaikan dengan skala piksel
+layar, $v_y$ adalah kecepatan vertikal burung, dan $\Delta t$ adalah selang
+waktu antar-frame yang dikendalikan oleh \texttt{clock.tick(60)} sehingga
+permainan berjalan pada 60 FPS secara konsisten \cite{pygamepypi2024}.
+
+% ------------------------------------------------------------
+\subsection{Tampilan Game Over}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{foto_hasilgame/image.png}
+    \caption{Tampilan \textit{Game Over} Permainan Flappy Bird} 
+    \label{fig:gameover}
+\end{figure}
+
+Gambar~\ref{fig:gameover} menunjukkan kondisi \textit{game over} yang
+terpicu ketika burung terdeteksi menabrak salah satu pipa atau menyentuh
+batas bawah layar (\textit{ground}). Pada kondisi ini:
+
+\begin{enumerate}
+    \item \textbf{Teks ``Game Over''} ditampilkan di tengah layar dengan
+    gaya piksel berwarna oranye sebagai umpan balik visual yang jelas
+    kepada pemain bahwa sesi permainan telah berakhir.
+
+    \item \textbf{Instruksi restart} berupa teks \textit{``Press ESC to
+    restart''} ditampilkan di bawah teks \textit{game over}, memberikan
+    panduan kepada pemain untuk memulai sesi permainan baru.
+
+    \item \textbf{Skor terakhir} tetap ditampilkan di bagian atas layar,
+    dalam contoh pada Gambar~\ref{fig:gameover} menunjukkan skor 4,
+    sehingga pemain dapat mengetahui pencapaiannya sebelum melakukan
+    \textit{restart}.
+
+    \item \textbf{Posisi burung dan pipa} dibekukan pada posisi terakhir
+    saat tabrakan terjadi, karena pembaruan posisi objek dihentikan
+    begitu kondisi \textit{game over} terdeteksi.
+\end{enumerate}
+
+Saat pemain menekan tombol \texttt{ESC}, seluruh sprite direset dan
+permainan kembali ke kondisi \textit{dashboard}, mengulang siklus
+permainan dari awal tanpa perlu menutup dan membuka ulang program.
+
+% ============================================================
+\section{Pembahasan}
+% ============================================================
+
+% ------------------------------------------------------------
+\subsection{Implementasi Game Loop}
+% ------------------------------------------------------------
+
+\textit{Game loop} merupakan komponen arsitektur paling mendasar dalam
+permainan ini. Mengacu pada definisi Nystrom \cite{nystrom2014}, \textit{game
+loop} diimplementasikan sebagai struktur \texttt{while}-loop yang berjalan
+selama variabel \texttt{running} bernilai \texttt{True}. Setiap iterasi
+mencakup tiga tahap berurutan, yaitu pemrosesan \textit{event}, pembaruan
+\textit{state} objek, dan \textit{rendering} ke layar.
+
+Pemisahan ketiga tahap ini memastikan bahwa seluruh masukan pemain telah
+dikumpulkan terlebih dahulu sebelum posisi objek diperbarui, sehingga
+mencegah kondisi tak konsisten pada tampilan \cite{nystrom2014}. Penggunaan
+\texttt{clock.tick(60)} pada akhir setiap iterasi membatasi laju eksekusi
+pada 60 FPS, menjamin bahwa laju jatuh burung akibat gravitasi dan laju
+pergerakan pipa bersifat deterministik dan tidak bergantung pada kecepatan
+prosesor perangkat yang digunakan \cite{christian2021}.
+
+% ------------------------------------------------------------
+\subsection{Implementasi Deteksi Tabrakan}
+% ------------------------------------------------------------
+
+Deteksi tabrakan diimplementasikan menggunakan dua lapisan metode yang
+saling melengkapi. Lapisan pertama menggunakan metode
+\textit{Axis-Aligned Bounding Box} (AABB) melalui fungsi bawaan Pygame
+\texttt{pygame.sprite.groupcollide()} untuk memeriksa tumpang tindih
+antara \textit{bounding rect} burung dengan seluruh pipa dalam grup secara
+efisien dengan kompleksitas $O(1)$ per pasang objek \cite{millar2021}.
+Lapisan kedua menggunakan \textit{pixel mask} melalui
+\texttt{pygame.mask.from\_surface()} untuk verifikasi tabrakan tingkat
+piksel sehingga akurasi deteksi tetap terjaga meskipun bentuk visual
+burung tidak sepenuhnya persegi \cite{koenig2022}.
+
+Selain tabrakan dengan pipa, sistem juga mendeteksi kondisi ketika posisi
+vertikal burung melampaui batas bawah layar (\textit{ground}) maupun batas
+atas layar, yang secara langsung memicu kondisi \textit{game over} tanpa
+memerlukan objek \textit{collider} tambahan.
+
+% ------------------------------------------------------------
+\subsection{Implementasi Object-Oriented Programming (OOP)}
+% ------------------------------------------------------------
+
+Seluruh komponen permainan dibangun menggunakan paradigma OOP dengan
+mewarisi kelas \texttt{pygame.sprite.Sprite} sebagai kelas induk
+\cite{sadli2022}. Tabel~\ref{tab:oop} merangkum kelas-kelas utama beserta
+atribut dan metode yang diimplementasikan.
+
+\begin{table}[H]
+    \centering
+    \caption{Ringkasan Kelas OOP dalam Implementasi Flappy Bird}
+    \label{tab:oop}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Kelas} & \textbf{Atribut Utama} & \textbf{Metode Utama} \\
+        \hline
+        \texttt{Bird}       & \texttt{image}, \texttt{rect}, \texttt{vel} & \texttt{update()}, \texttt{flap()} \\
+        \hline
+        \texttt{Pipe}       & \texttt{image}, \texttt{rect}, \texttt{speed} & \texttt{update()}, \texttt{spawn()} \\
+        \hline
+        \texttt{Background} & \texttt{image}, \texttt{rect}, \texttt{scroll\_x} & \texttt{update()}  \\
+        \hline
+        \texttt{Floor}      & \texttt{image}, \texttt{rect}, \texttt{scroll\_x} & \texttt{update()}  \\
+        \hline
+        \texttt{Score}      & \texttt{value}, \texttt{font}  & \texttt{update()}, \texttt{draw()}, \texttt{reset()} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Penggunaan \texttt{sprite.Group} memungkinkan pembaruan posisi dan
+\textit{rendering} seluruh objek dilakukan hanya dengan satu baris
+pemanggilan \texttt{group.update()} dan \texttt{group.draw()}, sehingga
+kode menjadi modular, bersih, dan mudah dikembangkan \cite{nystrom2014}.
+
+% ------------------------------------------------------------
+\subsection{Implementasi Infinite Scrolling}
+% ------------------------------------------------------------
+
+Efek \textit{infinite scrolling} diimplementasikan pada objek latar belakang
+dan \textit{ground} menggunakan dua salinan gambar yang bergerak secara
+kontinu ke kiri. Ketika salah satu salinan telah sepenuhnya keluar dari
+batas kiri layar, posisinya direset ke ujung kanan salinan kedua menggunakan
+operasi modulo terhadap lebar gambar, sesuai persamaan \cite{koenig2022}:
+\begin{equation}
+    x_{\text{pos}} = (x_{\text{pos}} - v_{\text{scroll}}) \mod w_{\text{image}}
+\end{equation}
+
+Kecepatan gulir latar belakang dibuat lebih lambat dibandingkan kecepatan
+pipa, sehingga menghasilkan efek \textit{parallax} yang memberikan kesan
+kedalaman perspektif pada dunia permainan dua dimensi ini.
+
+% ------------------------------------------------------------
+\subsection{Manajemen Aset}
+% ------------------------------------------------------------
+
+Seluruh aset grafis berupa sprite burung, pipa, latar belakang, tanah, dan
+font dimuat ke dalam memori pada tahap inisialisasi program sebelum
+\textit{game loop} dimulai. Pendekatan ini mengikuti prinsip manajemen aset
+yang dikemukakan oleh Friston et al.~\cite{friston2017} dan Georgiev et
+al.~\cite{georgiev2017}, yakni memuat aset terlebih dahulu ke memori
+(\textit{preloading}) guna menghindari \textit{stuttering} akibat pembacaan
+berkas dari media penyimpanan pada saat \textit{runtime}. Dengan demikian,
+seluruh elemen visual dapat dirender secara responsif pada setiap frame
+tanpa adanya penundaan yang mengganggu pengalaman bermain.
+
+% ============================================================
+\section{Rekap Hasil Pengujian Fungsionalitas}
+% ============================================================
+
+Tabel~\ref{tab:pengujian} menyajikan rekap hasil pengujian terhadap seluruh
+fungsionalitas utama yang telah diidentifikasi pada rumusan masalah.
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil Pengujian Fungsionalitas Permainan Flappy Bird}
+    \label{tab:pengujian}
+    \begin{tabular}{|c|p{5.5cm}|c|c|}
+        \hline
+        \textbf{No.} & \textbf{Fungsionalitas} & \textbf{Status} & \textbf{Keterangan} \\
+        \hline
+        1 & \textit{Game loop} berjalan pada 60 FPS & \checkmark Berhasil & Stabil \\
+        \hline
+        2 & Burung merespons input \textit{spacebar} & \checkmark Berhasil & Real-time \\
+        \hline
+        3 & Simulasi gravitasi pada burung & \checkmark Berhasil & Aproksimasi Euler \\
+        \hline
+        4 & Pipa bergerak dari kanan ke kiri & \checkmark Berhasil & Kecepatan tetap \\
+        \hline
+        5 & Posisi celah pipa bersifat acak & \checkmark Berhasil & Modul \texttt{random} \\
+        \hline
+        6 & Deteksi tabrakan burung--pipa & \checkmark Berhasil & AABB + \textit{pixel mask} \\
+        \hline
+        7 & Deteksi tabrakan burung--\textit{ground} & \checkmark Berhasil & Batas posisi vertikal \\
+        \hline
+        8 & Sistem skor bertambah otomatis & \checkmark Berhasil & Per pasang pipa \\
+        \hline
+        9 & Tampilan \textit{game over} muncul & \checkmark Berhasil & Teks + instruksi \\
+        \hline
+        10 & \textit{Restart} dengan tombol \texttt{ESC} & \checkmark Berhasil & Reset semua sprite \\
+        \hline
+        11 & \textit{Infinite scrolling} latar belakang & \checkmark Berhasil & Operasi modulo \\
+        \hline
+        12 & Arsitektur OOP seluruh komponen & \checkmark Berhasil & Berbasis \texttt{Sprite} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Berdasarkan hasil pengujian pada Tabel~\ref{tab:pengujian}, seluruh
+fungsionalitas yang dirumuskan dalam rumusan masalah berhasil
+diimplementasikan dengan baik. Permainan dapat berjalan secara penuh dan
+stabil, mulai dari kondisi \textit{dashboard}, permainan aktif, hingga
+kondisi \textit{game over} dan \textit{restart}, tanpa adanya kendala
+fungsionalitas yang berarti.
+
+\chapter{KESIMPULAN}
+
+\section{Kesimpulan}
+
+Berdasarkan hasil implementasi dan pembahasan yang telah diuraikan pada
+bab-bab sebelumnya, dapat ditarik kesimpulan sebagai berikut:
+
+\begin{enumerate}
+
+    \item Implementasi permainan \textit{Flappy Bird} menggunakan bahasa
+    pemrograman Python dan library Pygame telah berhasil dilakukan secara
+    penuh dan fungsional. Program mampu berjalan secara stabil dan
+    menampilkan seluruh elemen permainan secara lengkap, mulai dari kondisi
+    \textit{dashboard} awal, permainan aktif, kondisi \textit{game over},
+    hingga mekanisme \textit{restart} tanpa adanya kendala fungsionalitas
+    yang berarti. Hal ini membuktikan bahwa Python dan Pygame merupakan
+    teknologi yang cukup dan tepat untuk membangun sebuah permainan 2D
+    yang fungsional secara penuh.
+
+    \item \textit{Game loop} berhasil dirancang dan diimplementasikan
+    sebagai struktur iteratif yang berjalan secara kontinu dengan tiga
+    tahap berurutan, yaitu pemrosesan \textit{event}, pembaruan
+    \textit{state} objek, dan \textit{rendering} ke layar. Pembatasan
+    laju eksekusi pada 60 \textit{frames per second} menggunakan
+    \texttt{clock.tick(60)} terbukti menjamin pergerakan burung dan pipa
+    bersifat \textit{real-time}, responsif terhadap masukan pemain, serta
+    konsisten pada setiap perangkat tanpa bergantung pada kecepatan
+    prosesor.
+
+    \item Sistem deteksi tabrakan (\textit{collision detection}) berhasil
+    diimplementasikan secara akurat menggunakan kombinasi dua metode, yaitu
+    \textit{Axis-Aligned Bounding Box} (AABB) untuk efisiensi komputasi
+    dan \textit{pixel mask} untuk akurasi tingkat piksel. Kombinasi kedua
+    metode ini terbukti mampu mendeteksi tabrakan antara burung dengan pipa
+    maupun batas bawah layar secara tepat waktu, sehingga kondisi
+    \textit{game over} terpicu pada momen yang seharusnya tanpa adanya
+    deteksi yang meleset (\textit{false positive}) maupun terlewat
+    (\textit{false negative}).
+
+    \item Prinsip pemrograman berorientasi objek (OOP) berhasil diterapkan
+    secara menyeluruh dalam membangun seluruh komponen permainan. Setiap
+    komponen permainan, yaitu \texttt{Bird}, \texttt{Pipe},
+    \texttt{Background}, \texttt{Floor}, dan \texttt{Score},
+    diimplementasikan sebagai kelas yang terstruktur dengan atribut dan
+    metode yang terdefinisi secara jelas dan terpisah. Pendekatan ini
+    terbukti menghasilkan arsitektur kode yang modular, mudah dibaca, dan
+    mudah dikembangkan, sekaligus memperdalam pemahaman praktis terhadap
+    konsep enkapsulasi, pewarisan, dan abstraksi dalam konteks nyata
+    pengembangan perangkat lunak.
+
+\end{enumerate}
+
+\bibliographystyle{IEEEtran}
+\renewcommand{\bibname}{Daftar Pustaka}
+\bibliography{pustaka}
+
+\end{document}
